@@ -1,0 +1,32 @@
+name: EvalForge CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install backend
+        run: pip install './backend[test]'
+      - name: Backend tests
+        run: pytest -q backend/tests
+      - name: Validate public protocol catalog
+        run: python scripts/validate_catalog.py
+      - name: Install frontend
+        run: npm --prefix frontend ci --ignore-scripts
+      - name: Frontend typecheck and build
+        run: npm --prefix frontend run build
+      - name: Compose configuration
+        run: mkdir -p data && docker compose config --quiet

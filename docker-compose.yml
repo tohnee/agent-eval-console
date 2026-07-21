@@ -1,0 +1,47 @@
+name: agent-eval-console
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        PIER_VERSION: ${PIER_VERSION:-0.3.0}
+        HARBOR_VERSION: ${HARBOR_VERSION:-0.19.0}
+        OPENCODE_VERSION: ${OPENCODE_VERSION:-1.18.3}
+    restart: unless-stopped
+    environment:
+      # Keep the same absolute data path inside the API container and on the host.
+      # Pier/Harbor child containers are created through the host Docker socket.
+      EVAL_DATA_DIR: ${PWD}/data
+      EVAL_DATABASE_URL: sqlite:///${PWD}/data/control/eval.db
+      EVAL_MAX_WALL_SECONDS: ${EVAL_MAX_WALL_SECONDS:-86400}
+      EVAL_LOG_LEVEL: ${EVAL_LOG_LEVEL:-INFO}
+      EVAL_MASTER_KEY: ${EVAL_MASTER_KEY:-}
+      EVAL_DISABLE_TELEMETRY: ${EVAL_DISABLE_TELEMETRY:-true}
+      TZ: ${APP_TIMEZONE:-Asia/Shanghai}
+      EVAL_CONFIG_DIR: /app/config
+    volumes:
+      - type: bind
+        source: ${PWD}/data
+        target: ${PWD}/data
+      # Pier/Harbor 在本机 Docker 中创建隔离任务容器。仅在可信机器部署。
+      - /var/run/docker.sock:/var/run/docker.sock
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8080}:80"

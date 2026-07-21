@@ -1,0 +1,16 @@
+.git
+.env
+data
+frontend/node_modules
+frontend/dist
+backend/.pytest_cache
+backend/pytest-of-root
+pytest-of-root
+backend/.venv
+backend/.pydeps
+backend/.test-*
+backend/runner-wheels
+backend/pip-*
+backend/**/__pycache__
+frontend/*.tsbuildinfo
+*.zip

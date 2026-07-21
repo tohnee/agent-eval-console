@@ -1,0 +1,176 @@
+benchmarks:
+  - id: deep_swe
+    name: DeepSWE v1.1
+    category: coding
+    description: 真实开源仓库中的长时软件工程任务，程序化 verifier 判定。
+    source_url: https://github.com/datacurve-ai/deep-swe
+    git_url: https://github.com/datacurve-ai/deep-swe.git
+    ref: v1.1
+    task_path: tasks
+    runner: pier
+    harness: mini-swe-agent
+    supported_harnesses: [mini-swe-agent, opencode]
+    objective: true
+    weight: 0.45
+    full_task_count: 113
+    default_timeout_seconds: 3600
+    license: Apache-2.0
+    aa_v1_2: true
+
+  - id: terminal_bench_2_1
+    name: Terminal-Bench 2.1
+    category: coding_agent
+    description: 容器化终端工作流；官方 Harbor harness 和测试脚本判分。
+    source_url: https://github.com/harbor-framework/terminal-bench-2-1
+    git_url: https://github.com/harbor-framework/terminal-bench-2-1.git
+    ref: main
+    task_path: tasks
+    runner: harbor
+    harness: terminus-2
+    supported_harnesses: [terminus-2, opencode]
+    objective: true
+    weight: 0.35
+    full_task_count: 84
+    default_timeout_seconds: 3600
+    license: Apache-2.0
+    aa_v1_2: true
+    # Artificial Analysis v1.2 公布的 84-task allowlist（原始 89 tasks 中排除 5 个环境不兼容项）。
+    include_tasks:
+      - adaptive-rejection-sampler
+      - bn-fit-modify
+      - break-filter-js-from-html
+      - build-cython-ext
+      - build-pmars
+      - build-pov-ray
+      - caffe-cifar-10
+      - cancel-async-tasks
+      - chess-best-move
+      - circuit-fibsqrt
+      - cobol-modernization
+      - code-from-image
+      - compile-compcert
+      - configure-git-webserver
+      - constraints-scheduling
+      - count-dataset-tokens
+      - crack-7z-hash
+      - custom-memory-heap-crash
+      - db-wal-recovery
+      - distribution-search
+      - dna-assembly
+      - dna-insert
+      - extract-elf
+      - extract-moves-from-video
+      - feal-differential-cryptanalysis
+      - financial-document-processor
+      - fix-code-vulnerability
+      - fix-git
+      - fix-ocaml-gc
+      - gcode-to-text
+      - git-leak-recovery
+      - git-multibranch
+      - headless-terminal
+      - hf-model-inference
+      - install-windows-3.11
+      - kv-store-grpc
+      - large-scale-text-editing
+      - largest-eigenval
+      - llm-inference-batching-scheduler
+      - log-summary-date-ranges
+      - mailman
+      - make-mips-interpreter
+      - mcmc-sampling-stan
+      - merge-diff-arc-agi-task
+      - model-extraction-relu-logits
+      - modernize-scientific-stack
+      - mteb-leaderboard
+      - mteb-retrieve
+      - multi-source-data-merger
+      - nginx-request-logging
+      - openssl-selfsigned-cert
+      - overfull-hbox
+      - password-recovery
+      - path-tracing
+      - path-tracing-reverse
+      - polyglot-c-py
+      - polyglot-rust-c
+      - portfolio-optimization
+      - protein-assembly
+      - prove-plus-comm
+      - pypi-server
+      - pytorch-model-cli
+      - pytorch-model-recovery
+      - qemu-alpine-ssh
+      - qemu-startup
+      - query-optimize
+      - raman-fitting
+      - regex-chess
+      - regex-log
+      - reshard-c4-data
+      - rstan-to-pystan
+      - sam-cell-seg
+      - sanitize-git-repo
+      - schemelike-metacircular-eval
+      - sparql-university
+      - sqlite-db-truncate
+      - sqlite-with-gcov
+      - torch-pipeline-parallelism
+      - torch-tensor-parallelism
+      - train-fasttext
+      - tune-mjcf
+      - video-processing
+      - vulnerable-secret
+      - winning-avg-corewars
+
+  - id: swe_atlas_qna
+    name: SWE-Atlas-QnA
+    category: coding_agent
+    description: 对真实代码库进行调查、回答与验证；AA Coding Agent Index v1.2 的第三个公开组件。
+    source_url: https://github.com/scaleapi/SWE-Atlas
+    git_url: https://github.com/scaleapi/SWE-Atlas.git
+    ref: main
+    task_path: data/qa
+    runner: harbor
+    harness: mini-swe-agent
+    supported_harnesses: [mini-swe-agent, terminus-2, opencode]
+    agent_config_path: run_config/qa/mswea_qa_config.yaml
+    objective: mixed
+    requires_judge: true
+    weight: 0.0
+    full_task_count: 124
+    default_timeout_seconds: 3600
+    license: Apache-2.0
+    aa_v1_2: true
+
+  - id: tau3_banking
+    name: tau3-bench Banking Knowledge
+    category: agent
+    description: 带知识检索、用户模拟和工具调用的客服 agent 任务；使用 v1.0.1 修正评分。
+    source_url: https://github.com/sierra-research/tau2-bench
+    git_url: https://github.com/sierra-research/tau2-bench.git
+    ref: v1.0.1
+    task_path: .
+    runner: tau3
+    harness: tau3-native
+    supported_harnesses: [tau3-native]
+    objective: mixed
+    weight: 0.20
+    full_task_count: 50
+    default_timeout_seconds: 1800
+    license: MIT
+
+  - id: deep_swe_opencode
+    name: DeepSWE / OpenCode Ablation
+    category: harness_ablation
+    description: 与主榜相同 DeepSWE 任务，但改用 OpenCode；只用于分析 harness 效应，不进入综合分。
+    source_url: https://github.com/datacurve-ai/deep-swe
+    git_url: https://github.com/datacurve-ai/deep-swe.git
+    ref: v1.1
+    task_path: tasks
+    runner: pier
+    harness: opencode
+    supported_harnesses: [opencode, mini-swe-agent]
+    objective: true
+    weight: 0.0
+    full_task_count: 113
+    default_timeout_seconds: 3600
+    license: Apache-2.0

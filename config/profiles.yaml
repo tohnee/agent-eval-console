@@ -1,0 +1,126 @@
+profiles:
+  - id: pilot
+    name: 先导校准
+    description: 先验证四家 API、harness 和预算；建议第一次运行。
+    estimated_attempts_per_model: 13
+    index_name: EvalForge Coding + Agent Index
+    protocol: evalforge_custom_v1
+    benchmarks:
+      - id: deep_swe
+        tasks: 3
+        repeats: 1
+        seed: 20260718
+        weight: 0.45
+      - id: terminal_bench_2_1
+        tasks: 2
+        repeats: 1
+        seed: 20260718
+        weight: 0.35
+      - id: tau3_banking
+        tasks: 3
+        repeats: 1
+        seed: 20260718
+        weight: 0.20
+      - id: deep_swe_opencode
+        tasks: 5
+        repeats: 1
+        seed: 20260718
+        weight: 0.0
+
+  - id: lean
+    name: 低预算主评测
+    description: 面向 coding + agent 的高信号子集；按同一 seed 做四模型配对比较。
+    estimated_attempts_per_model: 56
+    index_name: EvalForge Coding + Agent Index
+    protocol: evalforge_custom_v1
+    benchmarks:
+      - id: deep_swe
+        tasks: 16
+        repeats: 1
+        seed: 20260718
+        weight: 0.45
+      - id: terminal_bench_2_1
+        tasks: 8
+        repeats: 1
+        seed: 20260718
+        weight: 0.35
+      - id: tau3_banking
+        tasks: 12
+        repeats: 2
+        seed: 20260718
+        weight: 0.20
+      - id: deep_swe_opencode
+        tasks: 8
+        repeats: 1
+        seed: 20260718
+        weight: 0.0
+
+  - id: full
+    name: EvalForge 自定义全量
+    description: 显著增加成本；用于稳定结论或对外发布，不是 AA 官方复刻。
+    estimated_attempts_per_model: 691
+    index_name: EvalForge Coding + Agent Index
+    protocol: evalforge_custom_v1
+    benchmarks:
+      - id: deep_swe
+        tasks: 113
+        repeats: 3
+        seed: 20260718
+        weight: 0.45
+      - id: terminal_bench_2_1
+        tasks: 84
+        repeats: 3
+        seed: 20260718
+        weight: 0.35
+      - id: tau3_banking
+        tasks: 50
+        repeats: 2
+        seed: 20260718
+        weight: 0.20
+
+  - id: aa_v1_2_full
+    name: AA v1.2 公开协议全量
+    description: 完整 321 个公开任务、每项 3 次、三组件等权；963 task-runs / 模型。
+    estimated_attempts_per_model: 963
+    index_name: AA Coding Agent Index v1.2（公开协议复刻）
+    protocol: aa_coding_agent_v1.2_public
+    immutable: true
+    benchmarks:
+      - id: deep_swe
+        tasks: 113
+        repeats: 3
+        seed: 20260718
+        weight: 0.3333333333333333
+      - id: terminal_bench_2_1
+        tasks: 84
+        repeats: 3
+        seed: 20260718
+        weight: 0.3333333333333333
+      - id: swe_atlas_qna
+        tasks: 124
+        repeats: 3
+        seed: 20260718
+        weight: 0.3333333333333333
+
+  - id: aa_v1_2_sample
+    name: AA v1.2 低预算样本
+    description: 三个 AA 组件的确定性配对子集；适合预算校准，但不属于 100% AA 协议。
+    estimated_attempts_per_model: 32
+    index_name: AA v1.2 Sample Index
+    protocol: aa_coding_agent_v1.2_sample
+    benchmarks:
+      - id: deep_swe
+        tasks: 12
+        repeats: 1
+        seed: 20260718
+        weight: 0.3333333333333333
+      - id: terminal_bench_2_1
+        tasks: 8
+        repeats: 1
+        seed: 20260718
+        weight: 0.3333333333333333
+      - id: swe_atlas_qna
+        tasks: 12
+        repeats: 1
+        seed: 20260718
+        weight: 0.3333333333333333
